@@ -1,0 +1,332 @@
+# workstreams.yaml
+#
+# Edit this file to change lane names, task labels, categories, colors, sizing, and outputs.
+# The Python program loads this file by default from the same directory as the script.
+
+version: 1
+
+output_directory: out_workstream_diagrams
+
+categories:
+  obvious:
+    display_name: 'Obvious opportunity'
+    fill_rgb: [255, 255, 255]
+    border_rgb: [120, 120, 120]
+    text_rgb: [0, 0, 0]
+
+  untapped:
+    display_name: 'Untapped opportunity'
+    fill_rgb: [201, 218, 248]
+    border_rgb: [120, 120, 120]
+    text_rgb: [0, 0, 0]
+
+  bottleneck:
+    display_name: 'Bottleneck / critical path'
+    fill_rgb: [252, 229, 205]
+    border_rgb: [120, 120, 120]
+    text_rgb: [0, 0, 0]
+
+  toil:
+    display_name: 'Toil / repetitive'
+    fill_rgb: [217, 217, 217]
+    border_rgb: [120, 120, 120]
+    text_rgb: [0, 0, 0]
+
+theme:
+  background_rgb: [255, 255, 255]
+  panel_rgb: [255, 255, 255]
+  panel_border_rgb: [200, 200, 200]
+
+  title_text_rgb: [0, 0, 0]
+
+  lane_label_fill_rgb: [230, 230, 230]
+  lane_label_border_rgb: [180, 180, 180]
+  lane_label_text_rgb: [0, 0, 0]
+
+  arrow_rgb: [140, 140, 140]
+  task_connector_arrow_head_length_px: 16
+  task_connector_arrow_head_half_height_px: 8
+  task_box_outline_width_px: 3
+
+  legend_text_rgb: [0, 0, 0]
+
+layout:
+  canvas_width_px: 2400
+  canvas_height_px: 1350
+
+  margin_left_px: 60
+  margin_right_px: 60
+  margin_top_px: 40
+  margin_bottom_px: 50
+
+  title_height_px: 90
+  panel_padding_px: 30
+
+  lane_height_px: 150
+  lane_gap_px: 16
+
+  lane_label_width_px: 360
+  lane_label_padding_px: 18
+
+  task_box_width_px: 280
+  task_box_height_px: 100
+  task_box_gap_px: 22
+  connector_gap_px: 18
+
+  arrow_head_length_px: 40
+  arrow_head_half_height_px: 30
+
+  corner_radius_px: 16
+
+  legend_height_px: 90
+  legend_item_gap_px: 40
+  legend_swatch_size_px: 28
+
+legend:
+  # This order controls the legend display and guarantees 4 categories.
+  category_order: ['obvious', 'untapped', 'bottleneck', 'toil']
+
+diagrams:
+  - title: 'Engineering Workstream Analysis'
+    output_filename: 'engineering_workstream_analysis.png'
+    lanes:
+      - lane_name: 'Analysis'
+        tasks:
+          - label: 'Backlog Analysis'
+            category: 'untapped'
+          - label: 'Team Assignment and Flow'
+            category: 'untapped'
+          - label: 'Productivity Analysis'
+            category: 'untapped'
+          - label: 'Quality Analysis'
+            category: 'toil'
+          - label: 'Product Metrics Analysis'
+            category: 'toil'
+
+      - lane_name: 'Research'
+        tasks:
+          - label: 'Opportunity Landscape'
+            category: 'obvious'
+          - label: 'Technical Research'
+            category: 'obvious'
+          - label: 'Technical Design'
+            category: 'obvious'
+          - label: 'Proof of Concept coding'
+            category: 'bottleneck'
+          - label: 'Code Summarization'
+            category: 'untapped'
+
+      - lane_name: 'Coding'
+        tasks:
+          - label: 'Technical Research'
+            category: 'obvious'
+          - label: 'Requirements Doc'
+            category: 'obvious'
+          - label: 'Technical Design'
+            category: 'obvious'
+          - label: 'Coding and Refactoring'
+            category: 'bottleneck'
+          - label: 'Code Review'
+            category: 'bottleneck'
+          - label: 'Code Fixes'
+            category: 'bottleneck'
+
+      - lane_name: 'Mocking and Test'
+        tasks:
+          - label: 'API Endpoint Mocks, Prototype, POC'
+            category: 'obvious'
+          - label: 'Test Case Doc'
+            category: 'bottleneck'
+          - label: 'Test Case Coding'
+            category: 'bottleneck'
+          - label: 'Test Case Maintenance'
+            category: 'toil'
+
+      - lane_name: 'Security'
+        tasks:
+          - label: 'Security Research'
+            category: 'obvious'
+          - label: 'Security Requirements'
+            category: 'obvious'
+          - label: 'Threat Analysis (log analysis)'
+            category: 'untapped'
+          - label: 'Security / Network Test Development'
+            category: 'untapped'
+          - label: 'Bulk Code Transformation'
+            category: 'toil'
+          - label: 'Dependency / Security Patching'
+            category: 'toil'
+
+      - lane_name: 'Infra'
+        tasks:
+          - label: 'Infra Research'
+            category: 'obvious'
+          - label: 'Infrastructure Design'
+            category: 'obvious'
+          - label: 'Infrastructure Coding'
+            category: 'bottleneck'
+          - label: 'Infrastructure Code Review'
+            category: 'bottleneck'
+          - label: 'Infrastructure Cost Analysis'
+            category: 'untapped'
+          - label: 'Infrastructure Monitoring'
+            category: 'toil'
+
+  - title: 'Sales Workstream Analysis'
+    output_filename: 'sales_workstream_analysis.png'
+    lanes:
+      - lane_name: 'Planning and Research'
+        tasks:
+          - label: 'Market and Account Research'
+            category: 'obvious'
+          - label: 'ICP and Persona Refinement'
+            category: 'untapped'
+          - label: 'Territory and Account Planning'
+            category: 'bottleneck'
+          - label: 'Competitive Intel Synthesis'
+            category: 'obvious'
+          - label: 'Talk Tracks and Enablement Updates'
+            category: 'untapped'
+
+      - lane_name: 'Prospecting'
+        tasks:
+          - label: 'Lead Sourcing'
+            category: 'untapped'
+          - label: 'Data Enrichment and Validation'
+            category: 'toil'
+          - label: 'List Segmentation and Prioritization'
+            category: 'untapped'
+          - label: 'Sequence and Cadence Build'
+            category: 'untapped'
+          - label: 'Personalization Drafting'
+            category: 'obvious'
+
+      - lane_name: 'Outreach and Engagement'
+        tasks:
+          - label: 'Emails and Messaging'
+            category: 'obvious'
+          - label: 'Call Preparation and Objection Prep'
+            category: 'obvious'
+          - label: 'Meeting Scheduling and Routing'
+            category: 'toil'
+          - label: 'Call Notes and Summarization'
+            category: 'untapped'
+          - label: 'Follow-Ups and Next Steps'
+            category: 'toil'
+
+      - lane_name: 'Discovery and Qualification'
+        tasks:
+          - label: 'Discovery Plan and Question Bank'
+            category: 'obvious'
+          - label: 'Qualification Scoring'
+            category: 'untapped'
+          - label: 'Solution Mapping'
+            category: 'bottleneck'
+          - label: 'ROI / Business Case Modeling'
+            category: 'bottleneck'
+          - label: 'Mutual Action Plan and Timeline'
+            category: 'bottleneck'
+
+      - lane_name: 'Deal Desk and Closing'
+        tasks:
+          - label: 'Proposal and Quote Drafting'
+            category: 'obvious'
+          - label: 'Pricing and Approval Workflow'
+            category: 'bottleneck'
+          - label: 'Security Questionnaires and RFP Responses'
+            category: 'toil'
+          - label: 'Contract Redlines and Clause Suggestions'
+            category: 'bottleneck'
+          - label: 'Implementation Handoff Notes'
+            category: 'obvious'
+
+      - lane_name: 'Forecasting and Operations'
+        tasks:
+          - label: 'CRM Hygiene and Updates'
+            category: 'toil'
+          - label: 'Deal Health and Risk Flags'
+            category: 'untapped'
+          - label: 'Forecast Rollups'
+            category: 'toil'
+          - label: 'QBR Prep'
+            category: 'obvious'
+          - label: 'Win / Loss Analysis'
+            category: 'obvious'
+
+  - title: 'Finance and Accounting Workstream Analysis'
+    output_filename: 'finance_workstream_analysis.png'
+    lanes:
+      - lane_name: 'Close and Reporting'
+        tasks:
+          - label: 'Close Calendar and Checklist'
+            category: 'toil'
+          - label: 'Journal Entry Preparation'
+            category: 'toil'
+          - label: 'Account Reconciliations'
+            category: 'bottleneck'
+          - label: 'Flux Analysis and Explanations'
+            category: 'untapped'
+          - label: 'Financial Statements Drafting'
+            category: 'obvious'
+          - label: 'Management Reporting Pack'
+            category: 'obvious'
+
+      - lane_name: 'Accounts Payable and Expenses'
+        tasks:
+          - label: 'Vendor Onboarding and Intake'
+            category: 'toil'
+          - label: 'Invoice Capture and Coding'
+            category: 'toil'
+          - label: 'Approval Routing and Exceptions'
+            category: 'bottleneck'
+          - label: 'Three-Way Match and Receiving'
+            category: 'toil'
+          - label: 'Payment Runs'
+            category: 'toil'
+          - label: 'Spend Analytics and Policy Enforcement'
+            category: 'untapped'
+
+      - lane_name: 'Accounts Receivable and Cash'
+        tasks:
+          - label: 'Contract to Billing Setup'
+            category: 'toil'
+          - label: 'Invoice Generation'
+            category: 'toil'
+          - label: 'Cash Application'
+            category: 'toil'
+          - label: 'Collections Outreach'
+            category: 'obvious'
+          - label: 'Dispute Management'
+            category: 'bottleneck'
+          - label: 'Revenue Recognition Support'
+            category: 'bottleneck'
+
+      - lane_name: 'FP&A and Strategy'
+        tasks:
+          - label: 'Data Pulls and Model Updates'
+            category: 'toil'
+          - label: 'Forecasting and Scenario Planning'
+            category: 'untapped'
+          - label: 'Budgeting and Bottoms-Up Planning'
+            category: 'bottleneck'
+          - label: 'Variance Narratives'
+            category: 'obvious'
+          - label: 'KPI Storytelling'
+            category: 'obvious'
+          - label: 'Decision Memos for Leadership'
+            category: 'obvious'
+
+      - lane_name: 'Controls, Audit, and Compliance'
+        tasks:
+          - label: 'Policy Documentation'
+            category: 'obvious'
+          - label: 'Audit Request Support'
+            category: 'toil'
+          - label: 'Evidence Gathering'
+            category: 'toil'
+          - label: 'Control Testing'
+            category: 'toil'
+          - label: 'Anomaly Detection'
+            category: 'untapped'
+          - label: 'Continuous Monitoring and Alerts'
+            category: 'untapped'

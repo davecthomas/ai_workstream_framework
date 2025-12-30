@@ -1,0 +1,35 @@
+.build/
+.idea/
+private_build_overrides.sh
+
+# terraform
+**/.terraform/*
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Intellij Idea files
+.idea/
+
+.env
+.env.prod
+.env.dev
+.DS_Store
+requirements.txt
+.vscode/settings.json
+
+
+# Vim swap files
+*.swp
