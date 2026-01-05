@@ -51,6 +51,7 @@ class ThemeDefinition(TypedDict):
     lane_label_border_rgb: tuple[int, int, int]
     lane_label_text_rgb: tuple[int, int, int]
     arrow_rgb: tuple[int, int, int]
+    arrow_line_width_px: int
     task_connector_arrow_head_length_px: int
     task_connector_arrow_head_half_height_px: int
     task_box_outline_width_px: int
@@ -300,6 +301,10 @@ class WorkstreamsYamlLoader:
             ),
             "arrow_rgb": WorkstreamsYamlLoader._require_rgb_tuple(
                 dict_theme_raw.get("arrow_rgb"), "theme.arrow_rgb"
+            ),
+            "arrow_line_width_px": WorkstreamsYamlLoader._require_int(
+                dict_theme_raw.get("arrow_line_width_px"),
+                "theme.arrow_line_width_px",
             ),
             "task_connector_arrow_head_length_px": WorkstreamsYamlLoader._require_int(
                 dict_theme_raw.get("task_connector_arrow_head_length_px"),
@@ -1058,7 +1063,7 @@ class WorkstreamDiagramRenderer:
                 (int_end_x_px - int_head_length_px, int_end_y_px),
             ],
             fill=self.dict_theme["arrow_rgb"],
-            width=4,
+            width=self.dict_theme["arrow_line_width_px"],
         )
 
         list_tuple_triangle_points: list[tuple[int, int]] = [

@@ -44,9 +44,10 @@ theme:
   lane_label_text_rgb: [0, 0, 0]
 
   arrow_rgb: [140, 140, 140]
-  task_connector_arrow_head_length_px: 16
-  task_connector_arrow_head_half_height_px: 8
-  task_box_outline_width_px: 3
+  arrow_line_width_px: 6
+  task_connector_arrow_head_length_px: 24
+  task_connector_arrow_head_half_height_px: 12
+  task_box_outline_width_px: 5
 
   legend_text_rgb: [0, 0, 0]
 

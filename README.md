@@ -77,7 +77,7 @@ This is where you edit everything.
 It contains:
 
 - `categories`: the 4 required categories (and their styles)
-- `theme`: background, panels, lane label styling, arrows, legend text
+- `theme`: background, panels, lane labels, arrows, task box outline, legend text
 - `layout`: canvas size and spacing for lanes/tasks/legend
 - `legend.category_order`: controls legend ordering and enforces 4 categories
 - `diagrams`: one or more diagrams, each with lanes and tasks
@@ -132,6 +132,34 @@ Each task is just:
 - label: 'Some task name'
   category: 'obvious'
 ```
+
+---
+
+## Theme settings
+
+Use `theme` for colors and line sizes:
+
+```yaml
+theme:
+  background_rgb: [255, 255, 255]
+  panel_rgb: [255, 255, 255]
+  panel_border_rgb: [200, 200, 200]
+  title_text_rgb: [0, 0, 0]
+  lane_label_fill_rgb: [230, 230, 230]
+  lane_label_border_rgb: [180, 180, 180]
+  lane_label_text_rgb: [0, 0, 0]
+  arrow_rgb: [140, 140, 140]
+  arrow_line_width_px: 6
+  task_connector_arrow_head_length_px: 24
+  task_connector_arrow_head_half_height_px: 12
+  task_box_outline_width_px: 5
+  legend_text_rgb: [0, 0, 0]
+```
+
+- `arrow_rgb`: color for arrows between task boxes and the final lane arrow.
+- `arrow_line_width_px`: line thickness for arrows.
+- `task_connector_arrow_head_length_px` and `task_connector_arrow_head_half_height_px`: size of the arrowheads between task boxes.
+- `task_box_outline_width_px`: outline thickness for task boxes.
 
 ---
 
